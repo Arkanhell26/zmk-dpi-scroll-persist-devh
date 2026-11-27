@@ -1,9 +1,9 @@
 # DPI Cycle + Scroll + Persistence Module (ZMK)
 
 **Author:** Miguel A. Moreno (IDORU)  
-**Date:** November 21, 2026 (version 1) — Updated November 26, 2026 (version 2)  
+**Date:** November 21, 2026 (version 1) — Updated November 27, 2026 (version 2.1)  
 **Firmware:** ZMK v0.3  
-**Status:** not compiled, not tested on hardware.
+**Status:** compiles in the Corne clone with its nodes declared (build #7). Used by the trackpad listener from version 2.1 (ERR-006 fix). Not tested on hardware.
 
 Ported idea from `QMK Modules/cirque-trackpad/logic.c`. ZMK has no built-in
 way to change the trackpad speed or the cursor/scroll mode from a key press,
@@ -101,7 +101,10 @@ tool). A compile error or odd behavior in them is expected, not a design problem
   the behavior). The processor binding was made self-contained (`base.yaml`)
   to avoid guessing a ZMK file name.
 - ZMK v0.3 input-processor API: `drivers/input_processor.h`,
-  `zmk_input_processor_driver_api`, the `handle_event` signature.
+  `zmk_input_processor_driver_api`, the `handle_event` signature. The C code
+  compiled (build #7). The binding was missing `track-remainders`, read by
+  ZMK's input listener (ERR-006). Other listener requirements, if any, show up
+  one at a time in the build.
 - ZMK v0.3 behavior API: `zmk_behavior_get_binding()`,
   `BEHAVIOR_DT_INST_DEFINE` arguments.
 - That ZMK loads saved settings at boot (so the preset comes back).

@@ -14,3 +14,10 @@ properties:
     type: int
     required: true
     const: 0
+
+  track-remainders:
+    type: boolean
+    description: |
+      ZMK's input listener reads this flag from every processor node it
+      uses (it sizes its remainder storage with it), so the binding has to
+      declare it. This processor does not track remainders: leave it unset.

@@ -3,9 +3,9 @@
 Record of every change made to this module, with the reason and the files touched.
 
 **Author:** Miguel A. Moreno (IDORU)  
-**Date:** November 26, 2026 (start) — Updated November 26, 2026  
+**Date:** November 26, 2026 (start) — Updated November 27, 2026  
 **Firmware:** ZMK v0.3  
-**Status:** not compiled, not tested on hardware.
+**Status:** compiles in the Corne clone with its nodes declared (build #7). Used by the trackpad listener from version 2.1 (ERR-006). Not tested on hardware.
 
 ---
 
@@ -13,7 +13,8 @@ Record of every change made to this module, with the reason and the files touche
 
 1. [Version 1: written (2026-11-21)](#1-version-1-written-2026-11-21)
 2. [Version 2: review and fixes, own repo (2026-11-26)](#2-version-2-review-and-fixes-own-repo-2026-11-26)
-3. [Lessons Learned](#lessons-learned)
+3. [Version 2.1: first listener build, `track-remainders` (2026-11-27)](#3-version-21-first-listener-build-track-remainders-2026-11-27)
+4. [Lessons Learned](#lessons-learned)
 
 ---
 
@@ -62,8 +63,30 @@ Pending: first build in the Corne clone (roadmap step 3a), then hardware tests (
 
 ---
 
+## 3. Version 2.1: first listener build, `track-remainders` (2026-11-27)
+
+### Context
+The module was added to the Corne clone in two steps. Build #6 (module only in `west.yml`) and build #7 (nodes declared in the keymap, so the C code really compiled) were green. Build #8 switched the trackpad listener to `&dpi_scroll_proc` and failed in ZMK's `input_listener.c`.
+
+### Finding
+ERR-006: ZMK's input listener reads `track-remainders` from every processor node, and this module's binding did not declare it.
+
+### Files Changed
+| File | Change |
+|------|--------|
+| `dts/bindings/input/zmk,input-processor-dpi-scroll.yaml` | New property `track-remainders` (boolean, not required) |
+| `docs/ERROR_LOG.md` | New ERR-006, index, header |
+| `docs/DEVELOPMENT_LOG.md` | This section, status |
+| `REQUIREMENTS.md` | Status line, section 5 |
+
+### Status
+Pending: Corne clone build #9, which pulls this fix from `main`. Hardware test after that.
+
+---
+
 ## Lessons Learned
 
 1. Check a new module against the values the working keyboard already uses before reusing its defaults (ERR-004).
 2. A module that adds bindings needs `dts_root` in `module.yml` (ERR-001).
 3. A binding file that includes a base file must not override what that base file fixes (ERR-002).
+4. A processor binding must declare what ZMK's listener reads from it (ERR-006). A green build proves little until a listener really uses the node.
