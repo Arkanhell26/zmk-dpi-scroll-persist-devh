@@ -3,7 +3,7 @@
 **Author:** Miguel A. Moreno (IDORU)  
 **Date:** November 21, 2026 (version 1) — Updated November 27, 2026 (version 2.1)  
 **Firmware:** ZMK v0.3  
-**Status:** compiles in the Corne clone with its nodes declared (build #7). Used by the trackpad listener from version 2.1 (ERR-006 fix). Not tested on hardware.
+**Status:** compiles in the Corne clone and is used by its trackpad listener (build #9 green). Not tested on hardware yet (test sent to the armador on 2026-11-27).
 
 Ported idea from `QMK Modules/cirque-trackpad/logic.c`. ZMK has no built-in
 way to change the trackpad speed or the cursor/scroll mode from a key press,

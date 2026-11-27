@@ -130,5 +130,6 @@ ZMK's input listener reads the boolean `track-remainders` from **every** process
 
 **Resolution:**  
 `dts/bindings/input/zmk,input-processor-dpi-scroll.yaml` now declares `track-remainders` (boolean, not required). The node leaves it unset, which means false: this processor does not track remainders.
+Verified: Corne clone build #9 (commit `1e5b4b4`) is green.
 
 **Rule:** A custom input processor binding must declare every property that ZMK's listener reads from a processor node. Making the binding self-contained (ERR-003) means copying what ZMK's own bindings provide. The first build where a listener uses the processor is the real test, and the listener macros may report more missing pieces, one at a time.

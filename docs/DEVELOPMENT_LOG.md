@@ -5,7 +5,7 @@ Record of every change made to this module, with the reason and the files touche
 **Author:** Miguel A. Moreno (IDORU)  
 **Date:** November 26, 2026 (start) — Updated November 27, 2026  
 **Firmware:** ZMK v0.3  
-**Status:** compiles in the Corne clone with its nodes declared (build #7). Used by the trackpad listener from version 2.1 (ERR-006). Not tested on hardware.
+**Status:** compiles in the Corne clone and is used by its trackpad listener (clone build #9 green, commit `1e5b4b4`). Test firmware sent to the armador on 2026-11-27, result pending.
 
 ---
 
@@ -80,7 +80,7 @@ ERR-006: ZMK's input listener reads `track-remainders` from every processor node
 | `REQUIREMENTS.md` | Status line, section 5 |
 
 ### Status
-Pending: Corne clone build #9, which pulls this fix from `main`. Hardware test after that.
+Corne clone build #9 green (2m 51s, 3 jobs, clone commit `1e5b4b4`): the fix works and the listener builds with the processor. Hardware test sent to the armador on 2026-11-27, result pending (results table in the clone's `docs/DPI_SCROLL.md`).
 
 ---
 
