@@ -1,0 +1,16 @@
+description: |
+  Stateful DPI-scaling / scroll-mode input processor. Scales REL_X/REL_Y
+  pointer events by the selected DPI preset, or turns them into
+  REL_WHEEL/REL_HWHEEL scroll events while scroll mode is on. Preset and
+  mode are changed at run time by the companion
+  `zmk,behavior-dpi-scroll-ctrl` behavior. This node has no settings.
+
+compatible: "zmk,input-processor-dpi-scroll"
+
+include: base.yaml
+
+properties:
+  "#input-processor-cells":
+    type: int
+    required: true
+    const: 0

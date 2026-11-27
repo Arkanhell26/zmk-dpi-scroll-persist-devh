@@ -1,0 +1,13 @@
+# DevH shared ZMK module: DPI cycling + scroll hold/toggle + persistence.
+
+config DPI_SCROLL_MODULE
+    bool "DevH DPI cycle / scroll input processor"
+    default y
+    depends on ZMK_POINTING
+    depends on SETTINGS
+    help
+      Enables the custom input processor and control behavior used to
+      cycle trackpad DPI presets and switch between cursor and scroll mode
+      without depending on a dedicated keymap layer. The DPI preset
+      survives reboots via the Zephyr settings subsystem; scroll mode
+      does not (it always starts off).

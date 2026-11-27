@@ -1,0 +1,14 @@
+description: |
+  Control behavior for the DPI-scroll input processor. It takes no
+  parameter in the keymap: the action is fixed in the `action` property of
+  the node (see include/dt-bindings/zmk/dpi_scroll.h).
+
+compatible: "zmk,behavior-dpi-scroll-ctrl"
+
+include: zero_param.yaml
+
+properties:
+  action:
+    type: int
+    required: true
+    description: One of DPI_CYC, DPI_STEP_UP, DPI_STEP_DOWN, SCRL_TOG, SCRL_HOLD
